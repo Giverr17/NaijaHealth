@@ -1,0 +1,97 @@
+<div>
+    @section('topbar')
+        <x-topbar title="My Appointments" breadcrumb="Dashboard / Appointments" />
+    @endsection
+
+    <div class="mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+            <h2 class="font-heading text-2xl font-bold text-brand-dark">My Appointments</h2>
+            <p class="text-sm text-brand-mid mt-1">Track your upcoming and past appointments.</p>
+        </div>
+        <a href="{{ route('dashboard.appointments.create') }}" class="bg-primary hover:bg-primary-light text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-sm flex items-center gap-2">
+            <span>🗓️</span> Book Appointment
+        </a>
+    </div>
+
+    @if(session('success'))
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-6">{{ session('success') }}</div>
+    @endif
+
+    {{-- Filter --}}
+    <div class="bg-white p-4 rounded-[14px] border border-brand-border mb-5 shadow-sm">
+        <select wire:model.live="statusFilter" class="w-full md:w-48 px-3.5 py-2.5 border border-brand-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors">
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+    </div>
+
+    {{-- Table --}}
+    <div class="bg-white rounded-[14px] border border-brand-border overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr>
+                        <th class="px-5 py-3 text-[11px] font-bold uppercase tracking-wide text-brand-mid bg-brand-bg3/50 border-b border-brand-border">Doctor</th>
+                        <th class="px-5 py-3 text-[11px] font-bold uppercase tracking-wide text-brand-mid bg-brand-bg3/50 border-b border-brand-border">Date</th>
+                        <th class="px-5 py-3 text-[11px] font-bold uppercase tracking-wide text-brand-mid bg-brand-bg3/50 border-b border-brand-border">Time</th>
+                        <th class="px-5 py-3 text-[11px] font-bold uppercase tracking-wide text-brand-mid bg-brand-bg3/50 border-b border-brand-border">Reason</th>
+                        <th class="px-5 py-3 text-[11px] font-bold uppercase tracking-wide text-brand-mid bg-brand-bg3/50 border-b border-brand-border">Status</th>
+                        <th class="px-5 py-3 text-[11px] font-bold uppercase tracking-wide text-brand-mid bg-brand-bg3/50 border-b border-brand-border text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm divide-y divide-brand-border">
+                    @forelse($appointments as $appointment)
+                        <tr class="hover:bg-brand-bg/30 transition-colors">
+                            <td class="px-5 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full bg-brand-bg3 flex items-center justify-center text-xs font-bold text-primary">
+                                        {{ substr($appointment->doctor->name, 0, 2) }}
+                                    </div>
+                                    <div>
+                                        <span class="font-bold text-brand-dark block">{{ $appointment->doctor->name }}</span>
+                                        <span class="text-xs text-brand-mid">{{ $appointment->doctor->specialization ?? 'General' }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-5 py-4 font-medium text-brand-dark">{{ $appointment->appointment_date->format('M d, Y') }}</td>
+                            <td class="px-5 py-4 text-brand-mid">{{ \Carbon\Carbon::parse($appointment->appointment_time)->format('h:i A') }}</td>
+                            <td class="px-5 py-4 text-brand-mid">{{ $appointment->visit_type ?? '—' }}</td>
+                            <td class="px-5 py-4">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider
+                                    @if($appointment->status === 'pending') bg-orange-100 text-orange-700
+                                    @elseif($appointment->status === 'confirmed') bg-blue-100 text-blue-700
+                                    @elseif($appointment->status === 'completed') bg-green-100 text-green-700
+                                    @else bg-red-100 text-red-700 @endif">
+                                    {{ $appointment->status }}
+                                </span>
+                            </td>
+                            <td class="px-5 py-4 text-right">
+                                @if($appointment->status === 'pending')
+                                    <button wire:click="cancel({{ $appointment->id }})"
+                                        onclick="confirm('Cancel this appointment?') || event.stopImmediatePropagation()"
+                                        class="border border-red-200 text-red-500 hover:bg-red-50 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                                        Cancel
+                                    </button>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-5 py-12 text-center text-brand-mid">
+                                <div class="text-4xl mb-3 opacity-30">📅</div>
+                                <p class="font-semibold">No appointments found.</p>
+                                <p class="text-xs mt-1">Book your first appointment to get started.</p>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        @if($appointments->hasPages())
+            <div class="px-5 py-4 border-t border-brand-border bg-brand-bg/20">{{ $appointments->links() }}</div>
+        @endif
+    </div>
+</div>
