@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ArticleStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -19,7 +20,8 @@ return new class extends Migration
             $table->string('category')->index();
             $table->text('excerpt')->nullable();
             $table->longText('content');
-            $table->string('status')->default('draft'); // draft, published
+            $table->string('featured_image')->nullable();
+            $table->string('status')->default(ArticleStatus::Draft->value);
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
         });

@@ -32,10 +32,9 @@
     <div class="bg-white p-4 rounded-[14px] border border-brand-border mb-5 shadow-sm flex flex-col md:flex-row gap-4">
         <select wire:model.live="statusFilter" class="w-full md:w-48 px-3.5 py-2.5 border border-brand-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors">
             <option value="">All Statuses</option>
-            <option value="pending">Pending</option>
-            <option value="confirmed">Confirmed</option>
-            <option value="completed">Completed</option>
-            <option value="cancelled">Cancelled</option>
+            @foreach(\App\Enums\AppointmentStatus::options() as $opt)
+                <option value="{{ $opt['value'] }}">{{ $opt['label'] }}</option>
+            @endforeach
         </select>
         <input wire:model.live="dateFilter" type="date" class="w-full md:w-48 px-3.5 py-2.5 border border-brand-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors" placeholder="Filter by date">
     </div>
@@ -73,22 +72,22 @@
                             <td class="px-5 py-4 text-brand-mid">{{ $appointment->visit_type ?? '—' }}</td>
                             <td class="px-5 py-4">
                                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider
-                                    @if($appointment->status === 'pending') bg-orange-100 text-orange-700
-                                    @elseif($appointment->status === 'confirmed') bg-blue-100 text-blue-700
-                                    @elseif($appointment->status === 'completed') bg-green-100 text-green-700
+                                    @if($appointment->status === \App\Enums\AppointmentStatus::Pending) bg-orange-100 text-orange-700
+                                    @elseif($appointment->status === \App\Enums\AppointmentStatus::Confirmed) bg-blue-100 text-blue-700
+                                    @elseif($appointment->status === \App\Enums\AppointmentStatus::Completed) bg-green-100 text-green-700
                                     @else bg-red-100 text-red-700 @endif">
-                                    {{ $appointment->status }}
+                                    {{ $appointment->status->label() }}
                                 </span>
                             </td>
                             <td class="px-5 py-4 text-right">
                                 <div class="flex justify-end gap-2">
-                                    @if($appointment->status === 'pending')
+                                    @if($appointment->status === \App\Enums\AppointmentStatus::Pending)
                                         <button wire:click="confirm({{ $appointment->id }})" class="bg-primary hover:bg-primary-light text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Confirm</button>
                                         <button wire:click="cancel({{ $appointment->id }})" class="border border-red-200 text-red-500 hover:bg-red-50 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Decline</button>
-                                    @elseif($appointment->status === 'confirmed')
+                                    @elseif($appointment->status === \App\Enums\AppointmentStatus::Confirmed)
                                         <button wire:click="complete({{ $appointment->id }})" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Complete</button>
                                     @else
-                                        <span class="text-xs text-brand-mid italic">{{ ucfirst($appointment->status) }}</span>
+                                        <span class="text-xs text-brand-mid italic">{{ $appointment->status->label() }}</span>
                                     @endif
                                 </div>
                             </td>

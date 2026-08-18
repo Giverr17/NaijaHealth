@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -14,30 +15,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Admin User
+        // Admin account. The doctor/patient accounts and all the data used to
+        // exercise the enum-backed columns live in TestDataSeeder.
         User::updateOrCreate(['email' => 'admin@naijahealth.test'], [
             'name' => 'System Admin',
             'email' => 'admin@naijahealth.test',
             'password' => Hash::make('password'),
-            'role' => 'admin',
-        ]); 
-
-        // Doctor User
-        User::updateOrCreate(['email' => 'doctor@naijahealth.test'], [
-            'name' => 'Dr. Emeka Nwosu',
-            'email' => 'doctor@naijahealth.test',
-            'password' => Hash::make('password'),
-            'role' => 'doctor',
-            'specialization' => 'General Practice',
-            'mdcn_number' => 'MDCN/12345/2026',
+            'role' => UserRole::Admin,
         ]);
 
-        // Patient User
-        User::updateOrCreate(['email' => 'patient@naijahealth.test'], [
-            'name' => 'Amaka Okonkwo',
-            'email' => 'patient@naijahealth.test',
-            'password' => Hash::make('password'),
-            'role' => 'patient',
-        ]);
+        $this->call(TestDataSeeder::class);
+        $this->call(LabTestSeeder::class);
     }
 }

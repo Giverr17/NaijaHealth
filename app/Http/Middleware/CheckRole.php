@@ -24,8 +24,8 @@ class CheckRole
             return $next($request);
         }
 
-        if (strtolower($request->user()->role ?? '') !== strtolower($role)) {
-            return redirect()->route('dashboard.redirect');
+        if (($request->user()->role?->value ?? '') !== strtolower($role)) {
+            abort(403);
         }
 
         return $next($request);

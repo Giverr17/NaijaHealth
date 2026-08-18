@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AppointmentStatus;
 use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -13,6 +14,7 @@ class Appointment extends Model
     {
         return [
             'appointment_date' => 'date',
+            'status' => AppointmentStatus::class,
         ];
     }
 

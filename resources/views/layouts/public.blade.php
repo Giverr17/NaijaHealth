@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'NaijaHealth')</title>
+    <title>@yield('title', $title ?? 'NaijaHealth')</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
 </head>
 <body class="bg-brand-bg font-sans text-brand-dark min-h-screen flex flex-col">
     <!-- Public Navbar -->
@@ -20,6 +21,22 @@
             <div class="flex items-center gap-4">
                 <a href="{{ url('/') }}" class="text-brand-mid text-sm font-semibold hover:text-primary transition-colors hidden sm:block">Home</a>
                 <a href="{{ route('dashboard.articles.index') }}" class="text-primary text-sm font-semibold transition-colors hidden sm:block">Articles</a>
+                
+                {{-- Language Selector --}}
+                <div class="relative">
+                    <select onchange="switchLanguage(this.value)" class="appearance-none bg-brand-bg/50 border border-brand-border px-2.5 py-1.5 rounded-lg text-xs sm:text-sm text-brand-dark focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors cursor-pointer pr-6 sm:pr-7 font-sans">
+                        <option value="en" {{ session('language') == 'en' ? 'selected' : '' }}>English</option>
+                        <option value="yo" {{ session('language') == 'yo' ? 'selected' : '' }}>Yorùbá</option>
+                        <option value="ha" {{ session('language') == 'ha' ? 'selected' : '' }}>Hausa</option>
+                        <option value="ig" {{ session('language') == 'ig' ? 'selected' : '' }}>Igbo</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-1.5 sm:px-2 text-brand-mid">
+                        <svg class="fill-current h-3.5 w-3.5 sm:h-4 sm:w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                        </svg>
+                    </div>
+                </div>
+
                 <div class="w-px h-5 bg-brand-border mx-2 hidden sm:block"></div>
                 @auth
                     <div class="hidden sm:flex items-center gap-4">
@@ -43,6 +60,7 @@
 
     <!-- Main Content -->
     <main class="flex-1 w-full max-w-7xl mx-auto p-6">
+        {{ $slot ?? '' }}
         @yield('content')
     </main>
 
@@ -56,5 +74,9 @@
             </nav>
         </div>
     </footer>
+
+    @livewireScripts
+    @stack('scripts')
+    @include('partials.translator')
 </body>
 </html>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserRole;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,6 +16,14 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('phone')->nullable();
+            $table->string('state')->nullable();
+            $table->string('patient_uid')->nullable()->unique(); // global patient identifier
+            $table->string('role')->default(UserRole::Patient->value);
+            $table->boolean('is_suspended')->default(false);
+            $table->string('language_pref', 10)->default('en');
+            $table->string('specialization')->nullable();
+            $table->string('mdcn_number')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

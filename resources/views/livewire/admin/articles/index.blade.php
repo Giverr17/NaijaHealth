@@ -21,8 +21,9 @@
             </div>
             <select wire:model.live="filterStatus" class="w-full md:w-48 px-4 py-2 border border-brand-border rounded-lg text-sm bg-brand-bg/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all">
                 <option value="">All Statuses</option>
-                <option value="published">Published</option>
-                <option value="draft">Draft</option>
+                @foreach(\App\Enums\ArticleStatus::options() as $opt)
+                    <option value="{{ $opt['value'] }}">{{ $opt['label'] }}</option>
+                @endforeach
             </select>
         </div>
 
@@ -65,8 +66,8 @@
                                     </span>
                                 </td>
                                 <td class="px-6 py-5 border-b border-brand-bg2 align-middle">
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider {{ $article->status === 'published' ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700' }}">
-                                        {{ $article->status }}
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider {{ $article->status === \App\Enums\ArticleStatus::Published ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700' }}">
+                                        {{ $article->status->label() }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-5 border-b border-brand-bg2 align-middle text-right">

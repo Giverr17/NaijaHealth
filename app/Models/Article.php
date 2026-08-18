@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ArticleStatus;
 use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -13,6 +14,7 @@ class Article extends Model
     {
         return [
             'published_at' => 'datetime',
+            'status' => ArticleStatus::class,
         ];
     }
 

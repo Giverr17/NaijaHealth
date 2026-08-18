@@ -11,8 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->string('language_pref', 10)->default('en')->after('role');
+        Schema::table('access_requests', function (Blueprint $table) {
+            $table->string('doctor_state')->nullable()->after('reason');
+            $table->timestamp('approved_at')->nullable()->after('responded_at');
         });
     }
 
@@ -21,8 +22,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('language_pref');
+        Schema::table('access_requests', function (Blueprint $table) {
+            $table->dropColumn(['doctor_state', 'approved_at']);
         });
     }
 };

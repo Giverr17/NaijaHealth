@@ -30,14 +30,14 @@
         </div>
         <div class="bg-white rounded-card border border-brand-border p-5 shadow-sm">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-3xl font-bold text-brand-dark">{{ \App\Models\DoctorVerification::where('status', 'approved')->count() }}</span>
+                <span class="text-3xl font-bold text-brand-dark">{{ \App\Models\DoctorVerification::where('status', \App\Enums\DoctorVerificationStatus::Approved)->count() }}</span>
                 <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">👨‍⚕️</div>
             </div>
             <p class="text-xs font-semibold text-brand-mid uppercase tracking-wide">Verified Doctors</p>
         </div>
         <div class="bg-white rounded-card border border-brand-border p-5 shadow-sm">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-3xl font-bold text-brand-dark">{{ \App\Models\DoctorVerification::where('status', 'pending')->count() }}</span>
+                <span class="text-3xl font-bold text-brand-dark">{{ \App\Models\DoctorVerification::where('status', \App\Enums\DoctorVerificationStatus::Pending)->count() }}</span>
                 <div class="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center text-orange-600">⌛</div>
             </div>
             <p class="text-xs font-semibold text-brand-mid uppercase tracking-wide">Pending Reviews</p>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\AppointmentStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -17,7 +18,7 @@ return new class extends Migration
             $table->foreignId('doctor_id')->constrained('users')->onDelete('cascade');
             $table->date('appointment_date');
             $table->time('appointment_time');
-            $table->string('status')->default('pending'); // pending, confirmed, completed, cancelled
+            $table->string('status')->default(AppointmentStatus::Pending->value);
             $table->string('visit_type'); // New Visit, Follow-up
             $table->text('notes')->nullable();
             $table->timestamps();

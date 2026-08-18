@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Doctor\Articles;
 
+use App\Enums\ArticleStatus;
 use App\Models\Article;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
@@ -39,7 +40,7 @@ class Editor extends Component
             $this->excerpt = $article->excerpt;
             $this->content = $article->content;
             $this->featured_image = $article->featured_image;
-            $this->status = $article->status;
+            $this->status = $article->status->value;
         }
     }
 
@@ -56,7 +57,7 @@ class Editor extends Component
 
         $imagePath = $this->featured_image;
         if ($this->newImage) {
-            $imagePath = $this->newImage->store('public/articles');
+            $imagePath = $this->newImage->store('articles', 'public');
         }
 
         $data = [
@@ -68,7 +69,7 @@ class Editor extends Component
             'content' => $this->content,
             'featured_image' => $imagePath,
             'status' => $this->status,
-            'published_at' => $this->status === 'published' ? ($this->article?->published_at ?? now()) : null,
+            'published_at' => $this->status === ArticleStatus::Published->value ? ($this->article?->published_at ?? now()) : null,
         ];
 
         if ($this->isEdit) {

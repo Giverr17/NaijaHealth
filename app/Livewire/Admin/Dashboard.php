@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use Livewire\Component;
 use Livewire\Attributes\Layout;
+use App\Enums\DoctorVerificationStatus;
 use App\Models\User;
 use App\Models\DoctorVerification;
 use App\Models\Article;
@@ -32,8 +33,8 @@ class Dashboard extends Component
             
             fputcsv($file, ['Metric', 'Count']);
             fputcsv($file, ['Total Registered Users', User::count()]);
-            fputcsv($file, ['Verified Doctors', DoctorVerification::where('status', 'approved')->count()]);
-            fputcsv($file, ['Pending Reviews', DoctorVerification::where('status', 'pending')->count()]);
+            fputcsv($file, ['Verified Doctors', DoctorVerification::where('status', DoctorVerificationStatus::Approved)->count()]);
+            fputcsv($file, ['Pending Reviews', DoctorVerification::where('status', DoctorVerificationStatus::Pending)->count()]);
             fputcsv($file, ['Total Health Articles', Article::count()]);
             fputcsv($file, []);
 
@@ -41,7 +42,7 @@ class Dashboard extends Component
             fputcsv($file, ['User Role Breakdown']);
             fputcsv($file, ['Role', 'Count']);
             foreach (User::select('role', DB::raw('count(*) as count'))->groupBy('role')->get() as $row) {
-                fputcsv($file, [ucfirst($row->role), $row->count]);
+                fputcsv($file, [ucfirst($row->role?->value ?? ''), $row->count]);
             }
             fputcsv($file, []);
 
@@ -49,7 +50,7 @@ class Dashboard extends Component
             fputcsv($file, ['Recent Registered Users']);
             fputcsv($file, ['Name', 'Email', 'Role', 'State', 'Joined At']);
             foreach (User::latest()->take(10)->get() as $u) {
-                fputcsv($file, [$u->name, $u->email, ucfirst($u->role), $u->state ?? 'N/A', $u->created_at]);
+                fputcsv($file, [$u->name, $u->email, ucfirst($u->role?->value ?? ''), $u->state ?? 'N/A', $u->created_at]);
             }
 
             fclose($file);
@@ -61,8 +62,8 @@ class Dashboard extends Component
     public function render()
     {
         $totalUsers = User::count();
-        $verifiedDoctors = DoctorVerification::where('status', 'approved')->count();
-        $pendingReviews = DoctorVerification::where('status', 'pending')->count();
+        $verifiedDoctors = DoctorVerification::where('status', DoctorVerificationStatus::Approved)->count();
+        $pendingReviews = DoctorVerification::where('status', DoctorVerificationStatus::Pending)->count();
         $totalArticles = Article::count();
 
         // Recent registrations (limit to 5)

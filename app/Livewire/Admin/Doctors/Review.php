@@ -4,6 +4,7 @@ namespace App\Livewire\Admin\Doctors;
 
 use Livewire\Component;
 use Livewire\Attributes\Layout;
+use App\Enums\DoctorVerificationStatus;
 use App\Models\DoctorVerification;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
@@ -38,7 +39,7 @@ class Review extends Component
     public function approve()
     {
         $this->verification->update([
-            'status' => 'approved',
+            'status' => DoctorVerificationStatus::Approved,
             'reviewed_at' => now(),
             'reviewed_by' => Auth::id(),
             'rejection_reason' => null
@@ -58,7 +59,7 @@ class Review extends Component
         ]);
 
         $this->verification->update([
-            'status' => 'rejected',
+            'status' => DoctorVerificationStatus::Rejected,
             'reviewed_at' => now(),
             'reviewed_by' => Auth::id(),
             'rejection_reason' => $this->rejection_reason

@@ -51,7 +51,33 @@
         @endforeach
     </div>
 
+    {{-- Doctor: Request access to full history if not yet granted --}}
+    @if($canAccess === false)
+        <div class="border-t border-amber-200 bg-amber-50 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-amber-800 text-xs">
+                <span>🔒</span>
+                <span>You do not have access to this patient's full medical history outside this consultation.</span>
+            </div>
+            <a href="{{ route('records.request', $consultation->patient) }}" wire:navigate
+               class="shrink-0 border border-amber-400 text-amber-800 hover:bg-amber-100 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap">
+                Request Full Access
+            </a>
+        </div>
+    @elseif($canAccess === true)
+        <div class="border-t border-green-200 bg-green-50 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-green-800 text-xs">
+                <span>✅</span>
+                <span>You have access to this patient's full medical history.</span>
+            </div>
+            <a href="{{ route('records.view', $consultation->patient) }}" wire:navigate
+               class="shrink-0 border border-green-400 text-green-800 hover:bg-green-100 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap">
+                View Full History
+            </a>
+        </div>
+    @endif
+
     {{-- Message input --}}
+
     <div class="border-t border-brand-border bg-white p-4">
         {{-- Attachment Preview --}}
         @if ($attachment)

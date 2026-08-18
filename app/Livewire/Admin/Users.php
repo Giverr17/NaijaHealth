@@ -5,6 +5,8 @@ namespace App\Livewire\Admin;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\Attributes\Layout;
+use App\Enums\DoctorVerificationStatus;
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Models\DoctorVerification;
 
@@ -68,7 +70,7 @@ class Users extends Component
 
         if ($verification) {
             $verification->update([
-                'status' => 'approved',
+                'status' => DoctorVerificationStatus::Approved,
                 'reviewed_at' => now(),
                 'reviewed_by' => auth()->id()
             ]);
@@ -91,11 +93,11 @@ class Users extends Component
     public function render()
     {
         // Stats
-        $patientCount = User::where('role', 'patient')->count();
-        $doctorCount = User::where('role', 'doctor')
-            ->whereHas('doctorVerification', fn($q) => $q->where('status', 'approved'))
+        $patientCount = User::where('role', UserRole::Patient)->count();
+        $doctorCount = User::where('role', UserRole::Doctor)
+            ->whereHas('doctorVerification', fn($q) => $q->where('status', DoctorVerificationStatus::Approved))
             ->count();
-        $adminCount = User::where('role', 'admin')->count();
+        $adminCount = User::where('role', UserRole::Admin)->count();
 
         // Users Query
         $users = User::query()

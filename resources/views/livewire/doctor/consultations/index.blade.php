@@ -16,9 +16,9 @@
     <div class="bg-white p-4 rounded-[14px] border border-brand-border mb-5 shadow-sm">
         <select wire:model.live="statusFilter" class="w-full md:w-48 px-3.5 py-2.5 border border-brand-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors">
             <option value="">All Statuses</option>
-            <option value="pending">Pending</option>
-            <option value="active">Active</option>
-            <option value="resolved">Resolved</option>
+            @foreach(\App\Enums\ConsultationStatus::options() as $opt)
+                <option value="{{ $opt['value'] }}">{{ $opt['label'] }}</option>
+            @endforeach
         </select>
     </div>
 
@@ -53,17 +53,17 @@
                             <td class="px-5 py-4 text-brand-mid">{{ $consultation->created_at->format('M d, Y') }}</td>
                             <td class="px-5 py-4">
                                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider
-                                    @if($consultation->status === 'pending') bg-orange-100 text-orange-700
-                                    @elseif($consultation->status === 'active') bg-blue-100 text-blue-700
+                                    @if($consultation->status === \App\Enums\ConsultationStatus::Pending) bg-orange-100 text-orange-700
+                                    @elseif($consultation->status === \App\Enums\ConsultationStatus::Active) bg-blue-100 text-blue-700
                                     @else bg-green-100 text-green-700 @endif">
-                                    {{ $consultation->status }}
+                                    {{ $consultation->status->label() }}
                                 </span>
                             </td>
                             <td class="px-5 py-4 text-right">
                                 <div class="flex justify-end gap-2">
-                                    @if($consultation->status === 'pending')
+                                    @if($consultation->status === \App\Enums\ConsultationStatus::Pending)
                                         <button wire:click="accept({{ $consultation->id }})" class="bg-primary hover:bg-primary-light text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Accept</button>
-                                    @elseif($consultation->status === 'active')
+                                    @elseif($consultation->status === \App\Enums\ConsultationStatus::Active)
                                         <a href="{{ route('doctor.consultations.show', $consultation) }}" class="bg-white border border-brand-border text-brand-dark px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-brand-bg3 transition-colors">View Thread</a>
                                         <button wire:click="resolveConsultation({{ $consultation->id }})" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Resolve</button>
                                     @else

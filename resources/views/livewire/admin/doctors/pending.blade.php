@@ -11,15 +11,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <div class="bg-white border border-brand-border rounded-[14px] p-5 shadow-sm border-l-4 border-l-orange-500">
                 <div class="text-brand-mid text-xs font-bold uppercase tracking-wider mb-1">Pending Review</div>
-                <div class="font-heading text-3xl font-bold text-brand-dark">{{ \App\Models\DoctorVerification::where('status', 'pending')->count() }}</div>
+                <div class="font-heading text-3xl font-bold text-brand-dark">{{ \App\Models\DoctorVerification::where('status', \App\Enums\DoctorVerificationStatus::Pending)->count() }}</div>
             </div>
             <div class="bg-white border border-brand-border rounded-[14px] p-5 shadow-sm border-l-4 border-l-green-500">
                 <div class="text-brand-mid text-xs font-bold uppercase tracking-wider mb-1">Total Verified</div>
-                <div class="font-heading text-3xl font-bold text-brand-dark">{{ \App\Models\DoctorVerification::where('status', 'approved')->count() }}</div>
+                <div class="font-heading text-3xl font-bold text-brand-dark">{{ \App\Models\DoctorVerification::where('status', \App\Enums\DoctorVerificationStatus::Approved)->count() }}</div>
             </div>
             <div class="bg-white border border-brand-border rounded-[14px] p-5 shadow-sm border-l-4 border-l-red-500">
                 <div class="text-brand-mid text-xs font-bold uppercase tracking-wider mb-1">Rejected</div>
-                <div class="font-heading text-3xl font-bold text-brand-dark">{{ \App\Models\DoctorVerification::where('status', 'rejected')->count() }}</div>
+                <div class="font-heading text-3xl font-bold text-brand-dark">{{ \App\Models\DoctorVerification::where('status', \App\Enums\DoctorVerificationStatus::Rejected)->count() }}</div>
             </div>
             <div class="bg-white border border-brand-border rounded-[14px] p-5 shadow-sm border-l-4 border-l-blue-500">
                 <div class="text-brand-mid text-xs font-bold uppercase tracking-wider mb-1">Total Submissions</div>
@@ -63,7 +63,7 @@
                     </thead>
                     <tbody class="divide-y divide-brand-border text-sm">
                         @forelse($verifications as $verification)
-                        <tr class="hover:bg-brand-bg3/50 transition-colors {{ $verification->status !== 'pending' ? 'bg-gray-50/50 opacity-75' : '' }}">
+                        <tr class="hover:bg-brand-bg3/50 transition-colors {{ $verification->status !== \App\Enums\DoctorVerificationStatus::Pending ? 'bg-gray-50/50 opacity-75' : '' }}">
                             <td class="px-5 py-4">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-full bg-brand-bg3 text-primary flex items-center justify-center font-bold font-heading text-sm shrink-0">
@@ -82,17 +82,17 @@
                                 <div class="text-xs text-brand-mid">{{ $verification->created_at->diffForHumans() }}</div>
                             </td>
                             <td class="px-5 py-4">
-                                @if($verification->status === 'pending')
+                                @if($verification->status === \App\Enums\DoctorVerificationStatus::Pending)
                                     <span class="bg-orange-100 text-orange-700 text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap">Pending</span>
-                                @elseif($verification->status === 'approved')
+                                @elseif($verification->status === \App\Enums\DoctorVerificationStatus::Approved)
                                     <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap">Verified</span>
                                 @else
                                     <span class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap">Rejected</span>
                                 @endif
                             </td>
                             <td class="px-5 py-4 text-right">
-                                <a href="{{ route('admin.doctors.review', $verification->id) }}" class="inline-block {{ $verification->status === 'pending' ? 'bg-primary hover:bg-primary-light text-white border-transparent' : 'border-primary text-primary hover:bg-brand-bg3 bg-white' }} border px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-                                    {{ $verification->status === 'pending' ? 'Review' : 'View' }}
+                                <a href="{{ route('admin.doctors.review', $verification->id) }}" class="inline-block {{ $verification->status === \App\Enums\DoctorVerificationStatus::Pending ? 'bg-primary hover:bg-primary-light text-white border-transparent' : 'border-primary text-primary hover:bg-brand-bg3 bg-white' }} border px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                                    {{ $verification->status === \App\Enums\DoctorVerificationStatus::Pending ? 'Review' : 'View' }}
                                 </a>
                             </td>
                         </tr>

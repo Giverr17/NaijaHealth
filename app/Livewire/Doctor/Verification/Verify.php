@@ -5,6 +5,7 @@ namespace App\Livewire\Doctor\Verification;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
+use App\Enums\DoctorVerificationStatus;
 use App\Models\DoctorVerification;
 use Illuminate\Support\Facades\Auth;
 
@@ -35,11 +36,11 @@ class Verify extends Component
         // If already submitted, redirect
         $verification = Auth::user()->doctorVerification;
         if ($verification) {
-            if ($verification->status === 'pending') {
+            if ($verification->status === DoctorVerificationStatus::Pending) {
                 return redirect()->route('doctor.verification.pending');
-            } elseif ($verification->status === 'approved') {
+            } elseif ($verification->status === DoctorVerificationStatus::Approved) {
                 return redirect()->route('doctor.dashboard');
-            } elseif ($verification->status === 'rejected') {
+            } elseif ($verification->status === DoctorVerificationStatus::Rejected) {
                 return redirect()->route('doctor.verification.rejected');
             }
         }
@@ -106,7 +107,7 @@ class Verify extends Component
             'hospital_address' => $this->hospital_address,
             'license_file_path' => $licensePath,
             'id_file_path' => $idPath,
-            'status' => 'pending',
+            'status' => DoctorVerificationStatus::Pending,
         ]);
 
         return redirect()->route('doctor.verification.pending');

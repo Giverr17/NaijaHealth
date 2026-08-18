@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Dashboard\Articles;
 
+use App\Enums\ArticleStatus;
 use App\Models\Article;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
@@ -14,7 +15,7 @@ class Show extends Component
     public function mount(Article $article)
     {
         // Only allow viewing published articles
-        if ($article->status !== 'published') {
+        if ($article->status !== ArticleStatus::Published) {
             abort(404);
         }
 

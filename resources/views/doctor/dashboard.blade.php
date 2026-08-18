@@ -15,7 +15,7 @@
         <div class="flex gap-4 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
             <div class="bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm">
                 <p class="text-xs text-blue-200 uppercase tracking-widest font-bold">Pending Consultations</p>
-                <p class="text-xl font-bold">{{ auth()->user()->consultationsAsDoctor()->where('status', 'pending')->count() }}</p>
+                <p class="text-xl font-bold">{{ auth()->user()->consultationsAsDoctor()->where('status', \App\Enums\ConsultationStatus::Pending)->count() }}</p>
             </div>
             <div class="bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm">
                 <p class="text-xs text-blue-200 uppercase tracking-widest font-bold">Today's Appointments</p>
@@ -35,7 +35,7 @@
         </div>
         <div class="bg-white rounded-card border border-brand-border p-5 shadow-sm">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-3xl font-bold text-brand-dark">{{ auth()->user()->consultationsAsDoctor()->where('status', 'pending')->count() }}</span>
+                <span class="text-3xl font-bold text-brand-dark">{{ auth()->user()->consultationsAsDoctor()->where('status', \App\Enums\ConsultationStatus::Pending)->count() }}</span>
                 <div class="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center text-orange-600">💬</div>
             </div>
             <p class="text-xs font-semibold text-brand-mid uppercase tracking-wide">Pending Consultations</p>
@@ -95,10 +95,10 @@
                             </td>
                             <td class="px-4 py-3 border-b border-brand-bg2 align-middle">
                                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider 
-                                    @if($appointment->status === 'pending') bg-orange-100 text-orange-700 
-                                    @elseif($appointment->status === 'confirmed') bg-blue-100 text-blue-700 
+                                    @if($appointment->status === \App\Enums\AppointmentStatus::Pending) bg-orange-100 text-orange-700
+                                    @elseif($appointment->status === \App\Enums\AppointmentStatus::Confirmed) bg-blue-100 text-blue-700
                                     @else bg-green-100 text-green-700 @endif">
-                                    {{ $appointment->status }}
+                                    {{ $appointment->status->label() }}
                                 </span>
                             </td>
                             <td class="px-4 py-3 border-b border-brand-bg2 align-middle text-right">

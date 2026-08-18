@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\DoctorVerificationStatus;
 use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -18,6 +19,7 @@ class DoctorVerification extends Model
     {
         return [
             'reviewed_at' => 'datetime',
+            'status' => DoctorVerificationStatus::class,
         ];
     }
 

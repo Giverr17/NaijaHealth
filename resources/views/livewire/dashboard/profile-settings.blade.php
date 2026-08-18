@@ -28,7 +28,7 @@
                     </div>
                     <div>
                         <p class="font-bold text-brand-dark text-lg">{{ auth()->user()->name }}</p>
-                        <p class="text-xs text-brand-mid">{{ ucfirst(auth()->user()->role ?? 'Community User') }}</p>
+                        <p class="text-xs text-brand-mid">{{ auth()->user()->role?->label() ?? 'Community User' }}</p>
                     </div>
                 </div>
 
@@ -273,7 +273,7 @@
                         <h3 class="font-heading text-lg font-bold text-brand-dark">Verification Status</h3>
                     </div>
                     <div class="p-5">
-                        @if($v->status === 'approved')
+                        @if($v->status === \App\Enums\DoctorVerificationStatus::Approved)
                             <div class="flex items-center gap-3 text-green-700 bg-green-50 border border-green-200 rounded-xl px-4 py-3">
                                 <span class="text-xl">✅</span>
                                 <div>
@@ -281,7 +281,7 @@
                                     <p class="text-xs text-green-600">Your credentials are approved and active.</p>
                                 </div>
                             </div>
-                        @elseif($v->status === 'pending')
+                        @elseif($v->status === \App\Enums\DoctorVerificationStatus::Pending)
                             <div class="flex items-center gap-3 text-orange-700 bg-orange-50 border border-orange-200 rounded-xl px-4 py-3">
                                 <span class="text-xl">⌛</span>
                                 <div>
@@ -289,7 +289,7 @@
                                     <p class="text-xs text-orange-600">Admin is reviewing your credentials. You'll be notified once done.</p>
                                 </div>
                             </div>
-                        @elseif($v->status === 'rejected')
+                        @elseif($v->status === \App\Enums\DoctorVerificationStatus::Rejected)
                             <div class="flex items-center gap-3 text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
                                 <span class="text-xl">❌</span>
                                 <div>

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Doctor\Appointments;
 
+use App\Enums\AppointmentStatus;
 use App\Models\Appointment;
 use App\Notifications\AppointmentConfirmed;
 use App\Notifications\AppointmentCancelled;
@@ -34,7 +35,7 @@ class Index extends Component
     public function confirm($id)
     {
         $appointment = Appointment::where('doctor_id', Auth::id())->with('patient')->findOrFail($id);
-        $appointment->update(['status' => 'confirmed']);
+        $appointment->update(['status' => AppointmentStatus::Confirmed]);
         $appointment->patient->notify(new AppointmentConfirmed($appointment));
         session()->flash('success', 'Appointment confirmed.');
     }
@@ -42,7 +43,7 @@ class Index extends Component
     public function cancel($id)
     {
         $appointment = Appointment::where('doctor_id', Auth::id())->with('patient')->findOrFail($id);
-        $appointment->update(['status' => 'cancelled']);
+        $appointment->update(['status' => AppointmentStatus::Cancelled]);
         $appointment->patient->notify(new AppointmentCancelled($appointment, 'doctor'));
         session()->flash('success', 'Appointment cancelled.');
     }
@@ -50,7 +51,7 @@ class Index extends Component
     public function complete($id)
     {
         $appointment = Appointment::where('doctor_id', Auth::id())->with('patient')->findOrFail($id);
-        $appointment->update(['status' => 'completed']);
+        $appointment->update(['status' => AppointmentStatus::Completed]);
         $appointment->patient->notify(new AppointmentCompleted($appointment));
         session()->flash('success', 'Appointment marked as completed.');
     }
@@ -66,8 +67,8 @@ class Index extends Component
 
         $stats = [
             'today' => Appointment::where('doctor_id', Auth::id())->whereDate('appointment_date', today())->count(),
-            'pending' => Appointment::where('doctor_id', Auth::id())->where('status', 'pending')->count(),
-            'confirmed' => Appointment::where('doctor_id', Auth::id())->where('status', 'confirmed')->count(),
+            'pending' => Appointment::where('doctor_id', Auth::id())->where('status', AppointmentStatus::Pending)->count(),
+            'confirmed' => Appointment::where('doctor_id', Auth::id())->where('status', AppointmentStatus::Confirmed)->count(),
         ];
 
         return view('livewire.doctor.appointments.index', [

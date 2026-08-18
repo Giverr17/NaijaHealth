@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
@@ -77,7 +78,7 @@ class CreateAdminUser extends Command
             'name'     => $name,
             'email'    => $email,
             'password' => Hash::make($password),
-            'role'     => 'admin',
+            'role'     => UserRole::Admin,
         ]);
 
         $this->newLine();

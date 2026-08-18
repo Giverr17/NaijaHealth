@@ -50,8 +50,8 @@
                                 </td>
                                 <td class="px-6 py-5 border-b border-brand-bg2 align-middle">
                                     <button wire:click="toggleStatus({{ $article->id }})" 
-                                        class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors {{ $article->status === 'published' ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700' }}">
-                                        {{ $article->status }}
+                                        class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors {{ $article->status === \App\Enums\ArticleStatus::Published ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700' }}">
+                                        {{ $article->status->label() }}
                                     </button>
                                 </td>
                                 <td class="px-6 py-5 border-b border-brand-bg2 align-middle text-brand-mid">

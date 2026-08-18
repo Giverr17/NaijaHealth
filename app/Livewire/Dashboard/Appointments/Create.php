@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Dashboard\Appointments;
 
+use App\Enums\AppointmentStatus;
+use App\Enums\DoctorVerificationStatus;
 use App\Models\Appointment;
 use App\Models\User;
 use App\Models\DoctorVerification;
@@ -55,7 +57,7 @@ class Create extends Component
         // Get already booked slots for this doctor on this date
         $bookedSlots = Appointment::where('doctor_id', $this->doctor_id)
             ->where('appointment_date', $this->appointment_date)
-            ->whereNotIn('status', ['cancelled'])
+            ->whereNotIn('status', [AppointmentStatus::Cancelled])
             ->pluck('appointment_time')
             ->map(fn($t) => \Carbon\Carbon::parse($t)->format('H:i'))
             ->toArray();
@@ -88,7 +90,7 @@ class Create extends Component
         $exists = Appointment::where('doctor_id', $this->doctor_id)
             ->where('appointment_date', $this->appointment_date)
             ->where('appointment_time', $this->appointment_time)
-            ->whereNotIn('status', ['cancelled'])
+            ->whereNotIn('status', [AppointmentStatus::Cancelled])
             ->exists();
 
         if ($exists) {
@@ -102,7 +104,7 @@ class Create extends Component
             'doctor_id' => $this->doctor_id,
             'appointment_date' => $this->appointment_date,
             'appointment_time' => $this->appointment_time,
-            'status' => 'pending',
+            'status' => AppointmentStatus::Pending,
             'visit_type' => $this->reason,
             'notes' => $this->notes,
         ]);
@@ -118,7 +120,7 @@ class Create extends Component
 
     public function render()
     {
-        $verifiedDoctorIds = DoctorVerification::where('status', 'approved')->pluck('user_id');
+        $verifiedDoctorIds = DoctorVerification::where('status', DoctorVerificationStatus::Approved)->pluck('user_id');
         $doctors = User::whereIn('id', $verifiedDoctorIds)->get();
 
         return view('livewire.dashboard.appointments.create', [

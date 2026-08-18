@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use App\Enums\DoctorVerificationStatus;
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Models\DoctorVerification;
 use Illuminate\Support\Str;
@@ -159,10 +161,10 @@ class ProfileSettings extends Component
                 $userUpdatedData['mdcn_number'] = $this->mdcn_number;
 
                 if ($sensitiveChanged) {
-                    $verification->update(['status' => 'pending']);
-                    
+                    $verification->update(['status' => DoctorVerificationStatus::Pending]);
+
                     // Notify admins
-                    $admins = User::where('role', 'admin')->get();
+                    $admins = User::where('role', UserRole::Admin)->get();
                     foreach ($admins as $admin) {
                         $admin->notifications()->create([
                             'id' => Str::uuid(),

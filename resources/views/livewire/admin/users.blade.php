@@ -72,7 +72,7 @@
                 <tbody class="text-sm">
                     @forelse($users as $u)
                         @php
-                            $isDoctorPending = $u->isDoctor() && $u->doctorVerification && $u->doctorVerification->status === 'pending';
+                            $isDoctorPending = $u->isDoctor() && $u->doctorVerification && $u->doctorVerification->status === \App\Enums\DoctorVerificationStatus::Pending;
                         @endphp
                         <tr class="hover:bg-brand-bg/50 transition-colors {{ $isDoctorPending ? 'bg-orange-50/20' : '' }}">
                             <td class="px-4 py-3 border-b border-brand-bg2 align-middle">
@@ -88,9 +88,9 @@
                             <td class="px-4 py-3 border-b border-brand-bg2 align-middle">
                                 @if($u->id !== auth()->id())
                                     <select onchange="confirm('Change role for this user?') && @this.changeRole({{ $u->id }}, this.value)" class="px-2 py-1 text-xs border border-brand-border rounded bg-white font-semibold text-brand-dark focus:outline-none cursor-pointer">
-                                        <option value="patient" {{ $u->role === 'patient' ? 'selected' : '' }}>Patient</option>
-                                        <option value="doctor" {{ $u->role === 'doctor' ? 'selected' : '' }}>Doctor</option>
-                                        <option value="admin" {{ $u->role === 'admin' ? 'selected' : '' }}>Admin</option>
+                                        <option value="patient" {{ $u->role === \App\Enums\UserRole::Patient ? 'selected' : '' }}>Patient</option>
+                                        <option value="doctor" {{ $u->role === \App\Enums\UserRole::Doctor ? 'selected' : '' }}>Doctor</option>
+                                        <option value="admin" {{ $u->role === \App\Enums\UserRole::Admin ? 'selected' : '' }}>Admin</option>
                                     </select>
                                 @else
                                     <span class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-full uppercase">Admin (You)</span>
@@ -100,9 +100,9 @@
                                 @if($u->is_suspended)
                                     <span class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-full">Suspended</span>
                                 @elseif($u->isDoctor() && $u->doctorVerification)
-                                    @if($u->doctorVerification->status === 'approved')
+                                    @if($u->doctorVerification->status === \App\Enums\DoctorVerificationStatus::Approved)
                                         <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">Verified Doctor</span>
-                                    @elseif($u->doctorVerification->status === 'pending')
+                                    @elseif($u->doctorVerification->status === \App\Enums\DoctorVerificationStatus::Pending)
                                         <span class="bg-orange-100 text-orange-700 text-xs font-bold px-2.5 py-1 rounded-full">Pending Verification</span>
                                     @else
                                         <span class="bg-gray-100 text-gray-700 text-xs font-bold px-2.5 py-1 rounded-full">Verification Rejected</span>

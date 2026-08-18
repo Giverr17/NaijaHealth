@@ -39,7 +39,7 @@
                     &larr; Back to List
                 </a>
                 
-                @if($verification->status === 'pending')
+                @if($verification->status === \App\Enums\DoctorVerificationStatus::Pending)
                     <button wire:click="$toggle('showRejectModal')" class="w-full md:w-auto bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shadow-sm">
                         ✗ Reject
                     </button>
@@ -47,8 +47,8 @@
                         ✓ Approve
                     </button>
                 @else
-                    <div class="px-4 py-1.5 rounded-lg text-xs font-bold {{ $verification->status === 'approved' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
-                        STATUS: {{ strtoupper($verification->status) }}
+                    <div class="px-4 py-1.5 rounded-lg text-xs font-bold {{ $verification->status === \App\Enums\DoctorVerificationStatus::Approved ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
+                        STATUS: {{ strtoupper($verification->status->label()) }}
                     </div>
                 @endif
             </div>
@@ -150,7 +150,7 @@
             <!-- RIGHT COLUMN (col-span-1) -->
             <div class="space-y-5">
                 
-                @if($verification->status === 'pending')
+                @if($verification->status === \App\Enums\DoctorVerificationStatus::Pending)
                     <!-- Checklist Card -->
                     <div class="bg-white rounded-[14px] border border-brand-border overflow-hidden shadow-sm">
                         <div class="px-5 py-4 border-b border-brand-border bg-brand-bg/50">
@@ -185,7 +185,7 @@
                     </div>
                 @endif
 
-                @if($showRejectModal || $verification->status === 'rejected')
+                @if($showRejectModal || $verification->status === \App\Enums\DoctorVerificationStatus::Rejected)
                     <!-- Rejection Form Card -->
                     <div class="bg-white rounded-[14px] border border-brand-border overflow-hidden shadow-sm">
                         <div class="px-5 py-4 border-b border-brand-border bg-red-50">
@@ -193,7 +193,7 @@
                         </div>
                         
                         <div class="p-5">
-                            @if($verification->status === 'pending')
+                            @if($verification->status === \App\Enums\DoctorVerificationStatus::Pending)
                                 <label class="block text-xs font-semibold text-brand-mid mb-1.5">Rejection Reason</label>
                                 <textarea wire:model="rejection_reason" rows="3" placeholder="Explain exactly what the doctor needs to fix..." class="w-full px-3.5 py-2.5 border border-brand-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors font-sans"></textarea>
                                 @error('rejection_reason') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror

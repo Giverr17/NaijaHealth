@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Dashboard\Consultations;
 
+use App\Enums\ConsultationStatus;
+use App\Enums\DoctorVerificationStatus;
 use App\Models\Consultation;
 use App\Models\User;
 use App\Models\DoctorVerification;
@@ -30,7 +32,7 @@ class Create extends Component
             'patient_id' => Auth::id(),
             'doctor_id' => $this->doctor_id ?: null,
             'symptoms_summary' => "[{$this->symptoms_category}] " . $this->symptoms_summary,
-            'status' => 'pending',
+            'status' => ConsultationStatus::Pending,
         ]);
 
         if ($this->doctor_id) {
@@ -47,7 +49,7 @@ class Create extends Component
     public function render()
     {
         // Get verified doctors
-        $verifiedDoctorIds = DoctorVerification::where('status', 'approved')->pluck('user_id');
+        $verifiedDoctorIds = DoctorVerification::where('status', DoctorVerificationStatus::Approved)->pluck('user_id');
         $doctors = User::whereIn('id', $verifiedDoctorIds)->get();
 
         return view('livewire.dashboard.consultations.create', [

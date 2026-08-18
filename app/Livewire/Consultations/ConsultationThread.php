@@ -4,11 +4,13 @@
 namespace App\Livewire\Consultations;
 
 use Livewire\Component;
+use App\Enums\ConsultationStatus;
 use App\Models\Consultation;
 use App\Models\ConsultationMessage;
 use App\Events\MessageSent;
 use App\Notifications\DoctorRepliedNotification;
 use App\Notifications\PatientRepliedNotification;
+use App\Services\PatientRecordService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Livewire\WithFileUploads;
@@ -63,8 +65,8 @@ class ConsultationThread extends Component
         // Update consultation status and notify the other party
         $isDoctor = Auth::id() === $this->consultation->doctor_id;
 
-        if ($isDoctor && in_array($this->consultation->status, ['pending', 'active', 'open'])) {
-            $this->consultation->update(['status' => 'active']);
+        if ($isDoctor && in_array($this->consultation->status, [ConsultationStatus::Pending, ConsultationStatus::Active])) {
+            $this->consultation->update(['status' => ConsultationStatus::Active]);
 
             if ($shouldNotify) {
                 $this->consultation->patient
@@ -107,8 +109,13 @@ class ConsultationThread extends Component
             ->orderBy('created_at', 'asc')
             ->get();
 
+        $user = Auth::user();
+
         return view('livewire.consultations.consultation-thread', [
-            'messages' => $messages,
+            'messages'   => $messages,
+            'canAccess'  => $user->isDoctor() || $user->isAdmin()
+                ? app(PatientRecordService::class)->canAccess($user, $this->consultation->patient)
+                : null,
         ]);
     }
 }

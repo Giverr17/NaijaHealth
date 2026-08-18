@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ConsultationStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,7 +17,7 @@ return new class extends Migration
             $table->foreignId('patient_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('doctor_id')->nullable()->constrained('users')->onDelete('set null');
             $table->text('symptoms_summary');
-            $table->string('status')->default('waiting'); // waiting, active, resolved
+            $table->string('status')->default(ConsultationStatus::Pending->value);
             $table->timestamp('resolved_at')->nullable();
             $table->timestamps();
         });

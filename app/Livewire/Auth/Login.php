@@ -30,6 +30,8 @@ class Login extends Component
                 return redirect()->intended(route('admin.dashboard'));
             } elseif ($user->isDoctor()) {
                 return redirect()->intended(route('doctor.dashboard'));
+            } elseif ($user->isLabTechnician()) {
+                return redirect()->intended(route('lab.queue'));
             }
 
             return redirect()->intended(route('dashboard.index'));

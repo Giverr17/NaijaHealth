@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ConsultationStatus;
 use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -13,6 +14,7 @@ class Consultation extends Model
     {
         return [
             'resolved_at' => 'datetime',
+            'status' => ConsultationStatus::class,
         ];
     }
 

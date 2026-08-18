@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\DoctorVerificationStatus;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,11 +30,11 @@ class EnsureDoctorIsVerified
                 return redirect()->route('doctor.verify');
             }
 
-            if ($verification->status === 'pending') {
+            if ($verification->status === DoctorVerificationStatus::Pending) {
                 return redirect()->route('doctor.verification.pending');
             }
 
-            if ($verification->status === 'rejected') {
+            if ($verification->status === DoctorVerificationStatus::Rejected) {
                 return redirect()->route('doctor.verification.rejected');
             }
             

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Doctor\Consultations;
 
+use App\Enums\ConsultationStatus;
 use App\Models\Consultation;
 use App\Notifications\ConsultationAccepted;
 use App\Notifications\ConsultationResolved;
@@ -32,7 +33,7 @@ class Index extends Component
             ->findOrFail($id);
             
         $consultation->update([
-            'status' => 'active',
+            'status' => ConsultationStatus::Active,
             'doctor_id' => Auth::id(),
         ]);
         
@@ -44,7 +45,7 @@ class Index extends Component
     public function resolveConsultation($id)
     {
         $consultation = Consultation::where('doctor_id', Auth::id())->with('patient')->findOrFail($id);
-        $consultation->update(['status' => 'resolved', 'resolved_at' => now()]);
+        $consultation->update(['status' => ConsultationStatus::Resolved, 'resolved_at' => now()]);
         $consultation->patient->notify(new ConsultationResolved($consultation));
         session()->flash('success', 'Consultation marked as resolved.');
     }

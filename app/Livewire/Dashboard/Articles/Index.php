@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Dashboard\Articles;
 
+use App\Enums\ArticleStatus;
 use App\Models\Article;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -35,7 +36,7 @@ class Index extends Component
 
     public function render()
     {
-        $articles = Article::where('status', 'published')
+        $articles = Article::where('status', ArticleStatus::Published)
             ->with('user')
             ->when($this->search, function ($query) {
                 $query->where('title', 'like', '%' . $this->search . '%')
@@ -47,7 +48,7 @@ class Index extends Component
             ->latest('published_at')
             ->paginate(9);
 
-        $categories = Article::where('status', 'published')
+        $categories = Article::where('status', ArticleStatus::Published)
             ->select('category')
             ->distinct()
             ->pluck('category')

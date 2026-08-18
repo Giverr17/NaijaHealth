@@ -33,12 +33,12 @@
             </div>
             <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
                 <span class="text-xs font-bold px-2.5 py-1 rounded-full
-                    {{ $consultation->status === 'replied'
+                    {{ $consultation->status === \App\Enums\ConsultationStatus::Active
                         ? 'bg-green-100 text-green-700'
-                        : ($consultation->status === 'closed'
+                        : ($consultation->status === \App\Enums\ConsultationStatus::Resolved
                             ? 'bg-gray-100 text-gray-500'
                             : 'bg-orange-100 text-orange-700') }}">
-                    {{ ucfirst($consultation->status) }}
+                    {{ $consultation->status->label() }}
                 </span>
                 <a href="{{ route('dashboard.consultations.index') }}"
                    class="text-xs border border-brand-border text-brand-mid

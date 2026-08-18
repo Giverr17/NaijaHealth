@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Dashboard;
 
+use App\Enums\AppointmentStatus;
+use App\Enums\ConsultationStatus;
 use App\Models\Appointment;
 use App\Models\Consultation;
 use Illuminate\Support\Facades\Auth;
@@ -19,16 +21,16 @@ class Index extends Component
 
         $stats = [
             'upcoming_appointments' => Appointment::where('patient_id', $userId)
-                ->whereIn('status', ['pending', 'confirmed'])
+                ->whereIn('status', [AppointmentStatus::Pending, AppointmentStatus::Confirmed])
                 ->count(),
-            
+
             'active_consultations' => Consultation::where('patient_id', $userId)
-                ->where('status', 'active')
+                ->where('status', ConsultationStatus::Active)
                 ->count(),
         ];
 
         $upcomingAppointments = Appointment::where('patient_id', $userId)
-            ->whereIn('status', ['pending', 'confirmed'])
+            ->whereIn('status', [AppointmentStatus::Pending, AppointmentStatus::Confirmed])
             ->with('doctor')
             ->orderBy('appointment_date', 'asc')
             ->orderBy('appointment_time', 'asc')

@@ -6,21 +6,29 @@
         <!-- Role Selection -->
         <div class="mb-4">
             <label class="block text-xs font-semibold text-brand-mid mb-2">I am registering as a:</label>
-            <div class="flex gap-4">
-                <label class="flex-1 cursor-pointer">
+            <div class="grid grid-cols-3 gap-2">
+                <label class="cursor-pointer">
                     <input type="radio" wire:model.live="role" value="patient" class="peer sr-only">
-                    <div class="p-3 text-center border rounded-lg text-sm font-semibold transition-colors
+                    <div class="p-2.5 text-center border rounded-lg text-xs font-bold transition-colors
                                 peer-checked:bg-primary peer-checked:border-primary peer-checked:text-white
                                 border-brand-border text-brand-dark hover:bg-brand-bg3">
                         👥 Patient
                     </div>
                 </label>
-                <label class="flex-1 cursor-pointer">
+                <label class="cursor-pointer">
                     <input type="radio" wire:model.live="role" value="doctor" class="peer sr-only">
-                    <div class="p-3 text-center border rounded-lg text-sm font-semibold transition-colors
+                    <div class="p-2.5 text-center border rounded-lg text-xs font-bold transition-colors
                                 peer-checked:bg-primary peer-checked:border-primary peer-checked:text-white
                                 border-brand-border text-brand-dark hover:bg-brand-bg3">
                         👨‍⚕️ Doctor
+                    </div>
+                </label>
+                <label class="cursor-pointer">
+                    <input type="radio" wire:model.live="role" value="lab_technician" class="peer sr-only">
+                    <div class="p-2.5 text-center border rounded-lg text-xs font-bold transition-colors
+                                peer-checked:bg-primary peer-checked:border-primary peer-checked:text-white
+                                border-brand-border text-brand-dark hover:bg-brand-bg3">
+                        🧪 Technician
                     </div>
                 </label>
             </div>
@@ -54,6 +62,21 @@
                 </div>
             </div>
         @endif
+
+        @if($role === 'lab_technician')
+            <!-- Lab Technician Fields -->
+            <div>
+                <label class="block text-xs font-semibold text-brand-mid mb-1.5">State of Practice</label>
+                <select wire:model="state" class="w-full px-3.5 py-2.5 border border-brand-border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors font-sans">
+                    <option value="">— Select your state —</option>
+                    @foreach($states as $stateName)
+                        <option value="{{ $stateName }}">{{ $stateName }}</option>
+                    @endforeach
+                </select>
+                @error('state') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+            </div>
+        @endif
+
 
         <div>
             <label class="block text-xs font-semibold text-brand-mid mb-1.5">Password</label>

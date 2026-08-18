@@ -92,8 +92,8 @@
                             </div>
                         </div>
                         <span class="px-2.5 py-1 rounded-full text-xs font-bold
-                            {{ $appointment->status === 'confirmed' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700' }}">
-                            {{ ucfirst($appointment->status) }}
+                            {{ $appointment->status === \App\Enums\AppointmentStatus::Confirmed ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700' }}">
+                            {{ $appointment->status->label() }}
                         </span>
                     </div>
                 @empty
@@ -115,17 +115,17 @@
                 @forelse($recentConsultations as $consultation)
                     <div class="border-b border-brand-bg2 p-4 flex justify-between items-center hover:bg-brand-bg/50 transition-colors">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full {{ $consultation->status === 'active' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700' }} flex items-center justify-center">🩺</div>
+                            <div class="w-10 h-10 rounded-full {{ $consultation->status === \App\Enums\ConsultationStatus::Active ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700' }} flex items-center justify-center">🩺</div>
                             <div>
                                 <h4 class="font-bold text-sm text-brand-dark max-w-[200px] truncate">{{ $consultation->symptoms_summary }}</h4>
                                 <p class="text-xs text-brand-mid">{{ $consultation->doctor?->name ?? 'Unassigned' }} • {{ $consultation->created_at->diffForHumans() }}</p>
                             </div>
                         </div>
                         <span class="px-2.5 py-1 rounded-full text-xs font-bold
-                            @if($consultation->status === 'pending') bg-orange-100 text-orange-700
-                            @elseif($consultation->status === 'active') bg-blue-100 text-blue-700
+                            @if($consultation->status === \App\Enums\ConsultationStatus::Pending) bg-orange-100 text-orange-700
+                            @elseif($consultation->status === \App\Enums\ConsultationStatus::Active) bg-blue-100 text-blue-700
                             @else bg-green-100 text-green-700 @endif">
-                            {{ ucfirst($consultation->status) }}
+                            {{ $consultation->status->label() }}
                         </span>
                     </div>
                 @empty

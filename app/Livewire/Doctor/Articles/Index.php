@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Doctor\Articles;
 
+use App\Enums\ArticleStatus;
 use App\Models\Article;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
@@ -24,11 +25,11 @@ class Index extends Component
     public function toggleStatus($id)
     {
         $article = Article::where('user_id', Auth::id())->findOrFail($id);
-        $newStatus = $article->status === 'published' ? 'draft' : 'published';
-        
+        $newStatus = $article->status === ArticleStatus::Published ? ArticleStatus::Draft : ArticleStatus::Published;
+
         $article->update([
             'status' => $newStatus,
-            'published_at' => $newStatus === 'published' ? now() : $article->published_at
+            'published_at' => $newStatus === ArticleStatus::Published ? now() : $article->published_at
         ]);
 
         session()->flash('success', 'Article status updated.');

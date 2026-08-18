@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Doctor\Verification;
 
+use App\Enums\DoctorVerificationStatus;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
@@ -15,7 +16,7 @@ class Pending extends Component
     {
         $this->verification = Auth::user()->doctorVerification;
 
-        if (!$this->verification || $this->verification->status !== 'pending') {
+        if (!$this->verification || $this->verification->status !== DoctorVerificationStatus::Pending) {
             return redirect()->route('doctor.verify');
         }
     }
@@ -24,9 +25,9 @@ class Pending extends Component
     {
         $this->verification->refresh();
         
-        if ($this->verification->status === 'approved') {
+        if ($this->verification->status === DoctorVerificationStatus::Approved) {
             return redirect()->route('doctor.dashboard');
-        } elseif ($this->verification->status === 'rejected') {
+        } elseif ($this->verification->status === DoctorVerificationStatus::Rejected) {
             return redirect()->route('doctor.verification.rejected');
         }
     }

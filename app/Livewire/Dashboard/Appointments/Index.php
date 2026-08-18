@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Dashboard\Appointments;
 
+use App\Enums\AppointmentStatus;
 use App\Models\Appointment;
 use App\Notifications\AppointmentCancelled;
 use Illuminate\Support\Facades\Auth;
@@ -27,8 +28,8 @@ class Index extends Component
     {
         $appointment = Appointment::where('patient_id', Auth::id())->with('doctor')->findOrFail($id);
 
-        if ($appointment->status === 'pending') {
-            $appointment->update(['status' => 'cancelled']);
+        if ($appointment->status === AppointmentStatus::Pending) {
+            $appointment->update(['status' => AppointmentStatus::Cancelled]);
             if ($appointment->doctor) {
                 $appointment->doctor->notify(new AppointmentCancelled($appointment, 'patient'));
             }

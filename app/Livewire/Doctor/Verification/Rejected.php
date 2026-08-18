@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Doctor\Verification;
 
+use App\Enums\DoctorVerificationStatus;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
@@ -15,7 +16,7 @@ class Rejected extends Component
     {
         $this->verification = Auth::user()->doctorVerification;
 
-        if (!$this->verification || $this->verification->status !== 'rejected') {
+        if (!$this->verification || $this->verification->status !== DoctorVerificationStatus::Rejected) {
             return redirect()->route('doctor.verify');
         }
     }

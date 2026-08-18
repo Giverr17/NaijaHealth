@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use Livewire\Component;
 use Livewire\Attributes\Layout;
+use App\Enums\ConsultationStatus;
 use App\Models\User;
 use App\Models\Consultation;
 use App\Models\Appointment;
@@ -20,7 +21,7 @@ class Analytics extends Component
         $totalChatbotQueries = ChatbotMessage::count();
         
         // Dynamic simulated Avg SUS Score based on resolved consultations
-        $resolved = Consultation::where('status', 'resolved')->count();
+        $resolved = Consultation::where('status', ConsultationStatus::Resolved)->count();
         $avgSusScore = $totalConsultations > 0 
             ? round(($resolved / $totalConsultations) * 20 + 72) // dynamic representation in the 70s-90s range
             : 85;

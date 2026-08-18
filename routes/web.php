@@ -3,12 +3,23 @@
 use App\Http\Controllers\ConsultationController;
 use App\Http\Controllers\DoctorConsultationController;
 use App\Http\Controllers\LanguageController;
+use App\Livewire\Auth\RegisterLabTechnician;
+use App\Livewire\Lab\OrderLabTest;
+use App\Livewire\Lab\PatientResults;
+use App\Livewire\Lab\PendingTechnicians;
+use App\Livewire\Lab\TechnicianQueue;
+use App\Livewire\Lab\UploadResult;
+use App\Livewire\Records\FindPatient;
+use App\Livewire\Records\PendingAccessRequests;
+use App\Livewire\Records\RequestAccess;
+use App\Livewire\Records\ViewPatientHistory;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Register;
+use App\Models\LabOrder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-// Public
+
 Route::get('/', function () { return view('welcome'); })->name('home');
 Route::post('/language', [LanguageController::class, 'switch'])
      ->name('language.switch');
@@ -33,6 +44,8 @@ Route::middleware('auth')->get('/redirect', function () {
         return redirect()->route('admin.dashboard');
     } elseif ($user->isDoctor()) {
         return redirect()->route('doctor.dashboard');
+    } elseif ($user->isLabTechnician()) {
+        return redirect()->route('lab.queue');
     }
     return redirect()->route('dashboard.index');
 })->name('dashboard.redirect');
@@ -81,6 +94,27 @@ Route::middleware(['auth', 'role:doctor'])->prefix('doctor')->name('doctor.')->g
     });
 });
 
+// Laboratory — doctors order tests
+Route::middleware(['auth', 'role:doctor', \App\Http\Middleware\EnsureDoctorIsVerified::class])->group(function () {
+    Route::get('/lab/order', OrderLabTest::class)->name('lab.order');
+});
+
+// Laboratory — technicians process the queue
+Route::middleware(['auth', 'role:lab_technician'])->group(function () {
+    Route::get('/lab/queue', TechnicianQueue::class)->name('lab.queue');
+    Route::get('/lab/upload/{order}', UploadResult::class)->name('lab.upload');
+});
+
+// Laboratory — patients view their results
+Route::middleware(['auth', 'role:patient'])->group(function () {
+    Route::get('/lab/results', PatientResults::class)->name('lab.results');
+    Route::get('/lab/results/{order}', function (LabOrder $order) {
+        abort_unless($order->patient_id === Auth::id(), 403);
+        $order->load(['doctor', 'test', 'result.technician']);
+        return view('lab.result-detail', ['order' => $order]);
+    })->name('lab.results.show');
+});
+
 // Admin Dashboard
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', \App\Livewire\Admin\Dashboard::class)->name('dashboard');
@@ -91,4 +125,31 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Doctor Verification Management (Livewire)
     Route::get('/doctors/pending', \App\Livewire\Admin\Doctors\Pending::class)->name('doctors.pending');
     Route::get('/doctors/review/{verification}', \App\Livewire\Admin\Doctors\Review::class)->name('doctors.review');
+});
+
+// ============================================================
+// Lab Technician Registration (guest only)
+// ============================================================
+Route::middleware('guest')->get('/register/lab-technician', RegisterLabTechnician::class)->name('register.lab');
+
+// ============================================================
+// Lab Technician Verification — accessible by Admin OR Doctor
+// (role check enforced in PendingTechnicians::mount())
+// ============================================================
+Route::middleware('auth')->get('/lab/verify-technicians', PendingTechnicians::class)->name('lab.verify');
+
+// ============================================================
+// Patient Record Access — Doctor side (verified doctors only)
+// ============================================================
+Route::middleware(['auth', 'role:doctor', \App\Http\Middleware\EnsureDoctorIsVerified::class])->group(function () {
+    Route::get('/records/find', FindPatient::class)->name('records.find');
+    Route::get('/records/request/{patient}', RequestAccess::class)->name('records.request');
+    Route::get('/records/view/{patient}', ViewPatientHistory::class)->name('records.view');
+});
+
+// ============================================================
+// Patient Record Access — Patient side
+// ============================================================
+Route::middleware(['auth', 'role:patient'])->group(function () {
+    Route::get('/records/pending-requests', PendingAccessRequests::class)->name('records.pending');
 });
