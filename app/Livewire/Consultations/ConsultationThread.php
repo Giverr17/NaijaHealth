@@ -81,7 +81,11 @@ class ConsultationThread extends Component
         }
 
         // Broadcast to the private channel via Reverb (for instant Echo updates)
-        broadcast(new MessageSent($message))->toOthers();
+        try {
+            broadcast(new MessageSent($message))->toOthers();
+        } catch (\Exception $e) {
+            // Reverb may not be running — silently continue
+        }
 
         $this->newMessage = '';
         $this->reset('attachment');

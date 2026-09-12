@@ -17,8 +17,11 @@ class DoctorConsultationController extends Controller
     // Show the conversation thread for a specific patient
     public function show(Consultation $consultation)
     {
-        // Only the assigned doctor can view
-        abort_if($consultation->doctor_id !== Auth::id(), 403);
+        // The doctor can view if they are the assigned doctor, or the consultation is still unassigned
+        abort_unless(
+            $consultation->doctor_id === Auth::id() || is_null($consultation->doctor_id),
+            403
+        );
 
         return view('doctor.consultations.show', [
             'consultation' => $consultation

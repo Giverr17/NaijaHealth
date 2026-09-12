@@ -20,5 +20,10 @@ export default defineConfig({
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },
+        hmr: {
+            host: process.env.VITE_HMR_HOST || 'localhost',
+            port: process.env.VITE_HMR_PORT || 5173,
+            protocol: process.env.VITE_HMR_PROTOCOL || 'http',
+        },
     },
 });

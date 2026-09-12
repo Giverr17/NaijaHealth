@@ -32,11 +32,18 @@
         position: static !important; 
     }
     
-    /* 5. Disable pointer events on translated font tags to kill the hover trigger */
-    font { 
+    /* 5. Disable pointer events ONLY on font tags inside Google highlight popups */
+    .goog-text-highlight font,
+    #goog-gt-tt font {
         pointer-events: none !important; 
         background-color: transparent !important; 
         box-shadow: none !important; 
+    }
+
+    /* 5b. Preserve pointer events on notranslate elements and their children */
+    .notranslate,
+    .notranslate * {
+        pointer-events: auto !important;
     }
     
     /* 6. Hide the default combo box */

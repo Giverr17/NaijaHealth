@@ -39,7 +39,9 @@ class Index extends Component
         
         $consultation->patient->notify(new ConsultationAccepted($consultation));
         
-        session()->flash('success', 'Consultation accepted.');
+        session()->flash('success', 'Consultation accepted. You can now converse with the patient.');
+        
+        return redirect()->route('doctor.consultations.show', $consultation);
     }
 
     public function resolveConsultation($id)

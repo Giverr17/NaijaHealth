@@ -62,6 +62,7 @@
                             <td class="px-5 py-4 text-right">
                                 <div class="flex justify-end gap-2">
                                     @if($consultation->status === \App\Enums\ConsultationStatus::Pending)
+                                        <a href="{{ route('doctor.consultations.show', $consultation) }}" class="bg-white border border-brand-border text-brand-dark px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-brand-bg3 transition-colors">View</a>
                                         <button wire:click="accept({{ $consultation->id }})" class="bg-primary hover:bg-primary-light text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Accept</button>
                                     @elseif($consultation->status === \App\Enums\ConsultationStatus::Active)
                                         <a href="{{ route('doctor.consultations.show', $consultation) }}" class="bg-white border border-brand-border text-brand-dark px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-brand-bg3 transition-colors">View Thread</a>

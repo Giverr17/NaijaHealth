@@ -7,18 +7,18 @@
 
 @section('content')
     <!-- Banner -->
-    <div class="bg-gradient-to-r from-blue-900 to-blue-700 rounded-card p-6 text-white mb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-0 shadow-sm">
+    <div class="bg-gradient-to-r from-primary-dark to-primary rounded-card p-6 text-white mb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-0 shadow-sm">
         <div>
             <h2 class="font-heading text-2xl font-bold mb-1">Good morning 👨‍⚕️, {{ auth()->user()->name }}</h2>
-            <p class="text-sm text-blue-200">{{ auth()->user()->specialization ?? 'Medical Professional' }} • Nigeria</p>
+            <p class="text-sm text-white/70">{{ auth()->user()->specialization ?? 'Medical Professional' }} • Nigeria</p>
         </div>
         <div class="flex gap-4 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
             <div class="bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm">
-                <p class="text-xs text-blue-200 uppercase tracking-widest font-bold">Pending Consultations</p>
+                <p class="text-xs text-white/70 uppercase tracking-widest font-bold">Pending Consultations</p>
                 <p class="text-xl font-bold">{{ auth()->user()->consultationsAsDoctor()->where('status', \App\Enums\ConsultationStatus::Pending)->count() }}</p>
             </div>
             <div class="bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm">
-                <p class="text-xs text-blue-200 uppercase tracking-widest font-bold">Today's Appointments</p>
+                <p class="text-xs text-white/70 uppercase tracking-widest font-bold">Today's Appointments</p>
                 <p class="text-xl font-bold">{{ auth()->user()->appointmentsAsDoctor()->whereDate('appointment_date', today())->count() }}</p>
             </div>
         </div>

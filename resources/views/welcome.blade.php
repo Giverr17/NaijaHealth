@@ -10,52 +10,74 @@
 </head>
 <body class="bg-brand-bg font-sans text-brand-dark min-h-screen flex flex-col">
     <!-- Topbar -->
-    <header class="bg-white/95 backdrop-blur-sm border-b border-brand-border px-6 py-4 fixed top-0 w-full z-50 flex justify-between items-center shadow-sm">
-        <div class="flex items-center gap-3">
-            <div class="w-8 h-8 bg-primary rounded shadow flex items-center justify-center text-white">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                </svg>
-            </div>
-            <span class="font-heading font-bold text-primary text-xl">NaijaHealth</span>
-        </div>
-        <nav class="hidden md:flex gap-6">
-            <a href="#features" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors">Features</a>
-            <a href="#roadmap" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors">Roadmap</a>
-            <a href="{{ route('dashboard.articles.index') }}" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors">Articles</a>
-            <a href="#about" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors">About Us</a>
-        </nav>
-        <div class="flex items-center gap-4">
-            <div class="relative hidden sm:block">
-                <select onchange="switchLanguage(this.value)" class="appearance-none bg-brand-bg/50 border border-brand-border px-3 py-1.5 rounded text-sm text-brand-dark focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors cursor-pointer pr-7">
-                    <option value="en" {{ session('language') == 'en' ? 'selected' : '' }}>English</option>
-                    <option value="yo" {{ session('language') == 'yo' ? 'selected' : '' }}>Yorùbá</option>
-                    <option value="ha" {{ session('language') == 'ha' ? 'selected' : '' }}>Hausa</option>
-                    <option value="ig" {{ session('language') == 'ig' ? 'selected' : '' }}>Igbo</option>
-                </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-brand-mid">
-                    <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                        <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+    <header class="bg-white/95 backdrop-blur-sm border-b border-brand-border px-4 sm:px-6 py-3 sm:py-4 fixed top-0 w-full z-50 shadow-sm">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-primary rounded shadow flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                     </svg>
                 </div>
+                <span class="font-heading font-bold text-primary text-xl">NaijaHealth</span>
             </div>
-            @auth
-                <div class="flex items-center gap-2 sm:gap-4">
-                    <div class="hidden sm:flex flex-col text-right">
-                        <span class="text-xs text-brand-mid font-semibold">Welcome back,</span>
-                        <span class="text-sm font-bold text-brand-dark">{{ auth()->user()->name }}</span>
+            <nav class="hidden md:flex gap-6">
+                <a href="#features" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors">Features</a>
+                <a href="#roadmap" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors">Roadmap</a>
+                <a href="{{ route('dashboard.articles.index') }}" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors">Articles</a>
+                <a href="#about" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors">About Us</a>
+            </nav>
+            <div class="flex items-center gap-2 sm:gap-4">
+                {{-- Language Selector - visible on all sizes --}}
+                <div class="relative">
+                    <select onchange="switchLanguage(this.value)" class="appearance-none bg-brand-bg/50 border border-brand-border px-2 sm:px-3 py-1.5 rounded text-xs sm:text-sm text-brand-dark focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors cursor-pointer pr-6 sm:pr-7">
+                        <option value="en" {{ session('language') == 'en' ? 'selected' : '' }}>English</option>
+                        <option value="yo" {{ session('language') == 'yo' ? 'selected' : '' }}>Yorùbá</option>
+                        <option value="ha" {{ session('language') == 'ha' ? 'selected' : '' }}>Hausa</option>
+                        <option value="ig" {{ session('language') == 'ig' ? 'selected' : '' }}>Igbo</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-1.5 sm:px-2 text-brand-mid">
+                        <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                        </svg>
                     </div>
-                    <a href="{{ route('dashboard.redirect') }}" class="bg-brand-bg3 hover:bg-brand-border text-brand-dark px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Dashboard</a>
-                    <form method="POST" action="{{ route('logout') }}" class="hidden sm:inline">
-                        @csrf
-                        <button type="submit" class="border border-brand-border text-brand-mid hover:bg-brand-bg3 px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Logout</button>
-                    </form>
                 </div>
-            @else
-                <a href="{{ route('login') }}" class="text-primary text-sm font-semibold hover:text-primary-light transition-colors hidden sm:block">Sign In</a>
-                <a href="{{ route('register') }}" class="bg-primary hover:bg-primary-light text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap">Get Started</a>
-            @endauth
+                @auth
+                    <a href="{{ route('dashboard.redirect') }}" class="bg-brand-bg3 hover:bg-brand-border text-brand-dark px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">Dashboard</a>
+                    <div class="hidden sm:flex items-center gap-4">
+                        <div class="flex flex-col text-right">
+                            <span class="text-xs text-brand-mid font-semibold">Welcome back,</span>
+                            <span class="text-sm font-bold text-brand-dark">{{ auth()->user()->name }}</span>
+                        </div>
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                            @csrf
+                            <button type="submit" class="border border-brand-border text-brand-mid hover:bg-brand-bg3 px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Logout</button>
+                        </form>
+                    </div>
+                @else
+                    <a href="{{ route('login') }}" class="text-primary text-xs sm:text-sm font-semibold hover:text-primary-light transition-colors hidden sm:block">Sign In</a>
+                    <a href="{{ route('register') }}" class="bg-primary hover:bg-primary-light text-white px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">Get Started</a>
+                @endauth
+                {{-- Mobile hamburger menu --}}
+                <button onclick="document.getElementById('mobileNav').classList.toggle('hidden')" class="md:hidden p-2 -mr-2 text-brand-dark hover:bg-brand-bg3 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
+        {{-- Mobile navigation menu --}}
+        <nav id="mobileNav" class="hidden md:hidden mt-3 pt-3 border-t border-brand-border flex flex-col gap-3">
+            <a href="#features" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors py-1">Features</a>
+            <a href="#roadmap" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors py-1">Roadmap</a>
+            <a href="{{ route('dashboard.articles.index') }}" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors py-1">Articles</a>
+            <a href="#about" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors py-1">About Us</a>
+            @auth
+                <form method="POST" action="{{ route('logout') }}" class="sm:hidden">
+                    @csrf
+                    <button type="submit" class="text-brand-mid hover:text-primary text-sm font-semibold transition-colors py-1">Logout</button>
+                </form>
+            @endauth
+        </nav>
     </header>
 
     <!-- Main Content -->
@@ -111,13 +133,13 @@
     </main>
 
     <!-- Language Strip -->
-    <div class="bg-brand-bg2 border-t border-brand-border py-4 px-6 text-center">
-        <p class="text-sm text-brand-mid flex justify-center items-center gap-6 flex-wrap" id="lang-strip">
-            <button class="lang-btn {{ session('language', 'en') == 'en' ? 'font-bold text-primary' : '' }}" onclick="switchLanguage('en')">English</button>
-            <button class="lang-btn {{ session('language') == 'yo' ? 'font-bold text-primary' : '' }}" onclick="switchLanguage('yo')">Yorùbá</button>
-            <button class="lang-btn {{ session('language') == 'ha' ? 'font-bold text-primary' : '' }}" onclick="switchLanguage('ha')">Hausa</button>
-            <button class="lang-btn {{ session('language') == 'ig' ? 'font-bold text-primary' : '' }}" onclick="switchLanguage('ig')">Igbo</button>
-        </p>
+    <div class="bg-brand-bg2 border-t border-brand-border py-4 px-4 sm:px-6 text-center">
+        <div class="text-sm text-brand-mid flex justify-center items-center gap-4 sm:gap-6 flex-wrap" id="lang-strip">
+            <button type="button" class="notranslate lang-btn relative z-10 px-3 py-2 rounded-lg transition-colors hover:bg-brand-bg3 cursor-pointer {{ session('language', 'en') == 'en' ? 'font-bold text-primary bg-brand-bg3' : '' }}" onclick="switchLanguage('en')">English</button>
+            <button type="button" class="notranslate lang-btn relative z-10 px-3 py-2 rounded-lg transition-colors hover:bg-brand-bg3 cursor-pointer {{ session('language') == 'yo' ? 'font-bold text-primary bg-brand-bg3' : '' }}" onclick="switchLanguage('yo')">Yorùbá</button>
+            <button type="button" class="notranslate lang-btn relative z-10 px-3 py-2 rounded-lg transition-colors hover:bg-brand-bg3 cursor-pointer {{ session('language') == 'ha' ? 'font-bold text-primary bg-brand-bg3' : '' }}" onclick="switchLanguage('ha')">Hausa</button>
+            <button type="button" class="notranslate lang-btn relative z-10 px-3 py-2 rounded-lg transition-colors hover:bg-brand-bg3 cursor-pointer {{ session('language') == 'ig' ? 'font-bold text-primary bg-brand-bg3' : '' }}" onclick="switchLanguage('ig')">Igbo</button>
+        </div>
     </div>
 
     <!-- Footer -->
